@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vaishakhi Boutique — Visakhapatnam
 
-## Getting Started
+> **"Where Your Style Meets Perfect Craftsmanship."**  
+> **"Your Style. Our Creativity. Perfectly Crafted."**
 
-First, run the development server:
+A full-stack, editorial luxury fashion boutique website for **Vaishakhi Boutique**, located in **Akkayyapalem, Visakhapatnam, Andhra Pradesh 530016, India**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Business Details
+
+- **Business Name:** Vaishakhi Boutique
+- **Location:** Akkayyapalem, Visakhapatnam, Andhra Pradesh 530016, India
+- **Phone & WhatsApp:** `+91 88860 78899`
+- **Working Hours:** Daily from 10:00 AM onwards
+
+---
+
+## Key Features
+
+- **Editorial Boutique Showcase:**
+  - Dedicated pages for **Home** (`/`), **About** (`/about`), **Collections** (`/collections`), **Services** (`/services`), **Gallery** (`/gallery`), **Contact** (`/contact`), and **Book Appointment** (`/book`).
+  - Curated fashion collections: Half Sarees, Designer Sarees, Jewellery & Accessories, Designer Dresses, Birthday Frocks, Model Blouses, Exclusive Dress Designs, and Latest Saree Designs.
+  - Complete boutique services: Saree Pre-Pleating, All Types & Models of Blouse Stitching, Traditional & Designer Maggam Work, Machine Embroidery, Custom Dress & Bridal Stitching, Dry Cleaning Services.
+- **Google Maps & Google Places API (New) Integration:**
+  - Server-side integration (`src/lib/google-places.ts`) for verified business details, Google rating, review count, Google reviews (up to 5 as returned by Places API), and Google Maps photos via a secure server-side proxy (`/api/google/photo`).
+  - Embedded Akkayyapalem Google Map with **Get Directions** and **Open in Google Maps** links.
+- **Appointment Request & Customer Enquiry System:**
+  - Validated appointment request and enquiry forms persisted to SQLite (`data/vaishakhi.db`), with prefilled WhatsApp enquiry fallbacks and click-to-call (`tel:+918886078899`).
+- **Protected Admin Dashboard (`/admin`):**
+  - Routes: `/admin/login`, `/admin/dashboard`, `/admin/upload`, `/admin/gallery`, `/admin/collections`, `/admin/services`, `/admin/enquiries`, `/admin/appointments`, `/admin/settings`.
+  - HMAC-SHA256 signed HTTP-only session authentication.
+  - **Chunked Resumable Media Uploader:** Supports 4 MB chunked uploads for images (up to 500 MB: `JPG`, `JPEG`, `PNG`, `WEBP`) and videos (up to 1 GB: `MP4`, `MOV`, `WEBM`) with binary magic-byte validation, pause/resume/retry/cancel, and HTTP `206 Partial Content` byte-range video streaming (`/api/media/[filename]`).
+  - Dynamic synchronization between Admin Gallery/Collections/Services and the public website.
+- **SEO & Responsive Design:**
+  - Dynamic `sitemap.xml`, `robots.txt`, Open Graph metadata, Twitter cards, and `ClothingStore` JSON-LD structured data.
+  - Mobile-first layout with responsive navigation and a mobile bottom action bar (`CALL | WHATSAPP | BOOK NOW`).
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, TypeScript, Turbopack)
+- **Styling:** Tailwind CSS v4
+- **Database:** SQLite via Node.js `node:sqlite` (`DatabaseSync`)
+- **Icons & Typography:** `lucide-react`, Google Fonts (`Playfair Display`, `Cormorant Garamond`, `Poppins`, `Inter`)
+
+---
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and configure:
+
+```env
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=your-strong-password
+AUTH_SECRET=your-32-plus-char-random-secret
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# Google Places API (New) — Server-side only
+GOOGLE_MAPS_API_KEY=
+GOOGLE_PLACE_ID=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Development & Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Install dependencies
+npm install
 
-## Learn More
+# Run development server
+npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+# Lint and build for production
+npm run lint
+npm run build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Start production server
+npm run start
+```

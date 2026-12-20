@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #FFFDF9;
+  --bg-beige: #F5EFE7;
+  --bg-light-beige: #EAE1D7;
+  --text-ink: #1A1A1A;
+  --text-warm-grey: #77716D;
+  --accent-dusty-rose: #C98C8C;
+  --accent-gold: #C8A96B;
+  --accent-rose-gold: #B76E79;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-beige: var(--bg-beige);
+  --color-light-beige: var(--bg-light-beige);
+  --color-ink: var(--text-ink);
+  --color-warm-grey: var(--text-warm-grey);
+  --color-dusty-rose: var(--accent-dusty-rose);
+  --color-muted-gold: var(--accent-gold);
+  --color-rose-gold: var(--accent-rose-gold);
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle editorial selection */
+::selection {
+  background-color: rgba(200, 169, 107, 0.25);
+  color: #1A1A1A;
+}
+
+/* Elegant thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5EFE7;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A96B;
+  border-radius: 4px;
 }

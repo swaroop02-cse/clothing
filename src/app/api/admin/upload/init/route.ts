@@ -11,7 +11,9 @@ import {
   detectMediaTypeFromExtAndMime,
 } from "@/lib/media-validation";
 
-const TMP_DIR = path.join(process.cwd(), "data", "tmp_uploads");
+import { getTmpUploadDir } from "@/lib/storage-paths";
+
+const TMP_DIR = getTmpUploadDir();
 
 export async function POST(request: Request) {
   const session = await getAdminSession();

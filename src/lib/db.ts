@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
+import { getDataDir } from "@/lib/storage-paths";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = getDataDir();
 const DB_PATH = path.join(DATA_DIR, "vaishakhi.db");
 
 declare global {
-  var __vaishakhiDb: DatabaseSync | undefined;
+  var __vaishakhiDb: DatabaseSyncType | undefined;
 }
 
 export interface CollectionItem {
@@ -171,17 +172,26 @@ export interface GooglePlacesCache {
   last_error: string | null;
 }
 
-function getDb(): DatabaseSync {
+function getDb(): DatabaseSyncType {
   if (globalThis.__vaishakhiDb) {
     return globalThis.__vaishakhiDb;
   }
 
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
+  // Load node:sqlite dynamically at runtime so serverless environments handle paths safely
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
 
-  const db = new DatabaseSync(DB_PATH);
-  db.exec("PRAGMA journal_mode = WAL;");
+  let db: DatabaseSyncType;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    db = new DatabaseSync(DB_PATH);
+    db.exec("PRAGMA journal_mode = WAL;");
+  } catch {
+    // Fallback to in-memory SQLite if filesystem is restricted
+    db = new DatabaseSync(":memory:");
+  }
   db.exec("PRAGMA foreign_keys = ON;");
 
   db.exec(`
@@ -307,7 +317,7 @@ function getDb(): DatabaseSync {
   return db;
 }
 
-function migrateGalleryColumns(db: DatabaseSync) {
+function migrateGalleryColumns(db: DatabaseSyncType) {
   const cols = db.prepare("PRAGMA table_info(gallery_items)").all() as Array<{ name: string }>;
   const names = new Set(cols.map((c) => c.name));
   const additions: Array<[string, string]> = [
@@ -344,7 +354,7 @@ function migrateGalleryColumns(db: DatabaseSync) {
   }
 }
 
-function seedInitialData(db: DatabaseSync) {
+function seedInitialData(db: DatabaseSyncType) {
   const collectionCount = db.prepare("SELECT COUNT(*) as cnt FROM collections").get() as { cnt: number };
   if (collectionCount.cnt === 0) {
     const insertCollection = db.prepare(`

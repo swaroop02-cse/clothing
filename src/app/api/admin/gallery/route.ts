@@ -3,8 +3,9 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { createGalleryItem, deleteGalleryItem, updateGalleryItem } from "@/lib/db";
+import { getMediaDir } from "@/lib/storage-paths";
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+const UPLOAD_DIR = getMediaDir();
 const ALLOWED_EXT = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
 export async function POST(request: Request) {

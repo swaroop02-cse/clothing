@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
 
-const MEDIA_DIR = path.join(process.cwd(), "public", "uploads", "media");
+import { getMediaDir } from "@/lib/storage-paths";
+
+const MEDIA_DIR = getMediaDir();
 
 const MIME_BY_EXT: Record<string, string> = {
   ".jpg": "image/jpeg",

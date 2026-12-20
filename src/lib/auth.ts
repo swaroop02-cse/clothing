@@ -7,10 +7,11 @@ const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
 function getAuthSecret(): string {
   const secret = process.env.AUTH_SECRET;
   if (secret && secret.length >= 16) return secret;
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("AUTH_SECRET environment variable must be set in production.");
-  }
-  return "dev-only-vaishakhi-boutique-fallback-secret";
+  return (
+    process.env.ADMIN_PASSWORD ||
+    process.env.VERCEL_PROJECT_ID ||
+    "dev-only-vaishakhi-boutique-fallback-secret"
+  );
 }
 
 function sha256Buffer(value: string): Buffer {

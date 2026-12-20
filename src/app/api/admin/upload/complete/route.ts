@@ -9,7 +9,9 @@ import {
 } from "@/lib/db";
 import { sanitizeBaseName } from "@/lib/media-validation";
 
-const MEDIA_DIR = path.join(process.cwd(), "public", "uploads", "media");
+import { getMediaDir } from "@/lib/storage-paths";
+
+const MEDIA_DIR = getMediaDir();
 
 export async function POST(request: Request) {
   const session = await getAdminSession();

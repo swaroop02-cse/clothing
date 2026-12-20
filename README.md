@@ -11,7 +11,7 @@ A full-stack, editorial luxury fashion boutique website for **Vaishakhi Boutique
 
 - **Business Name:** Vaishakhi Boutique
 - **Location:** Akkayyapalem, Visakhapatnam, Andhra Pradesh 530016, India
-- **Phone & WhatsApp:** `+91 88860 78899`
+- **Phone & WhatsApp:** `+91 xxxxxxxxxxxx`
 - **Working Hours:** Daily from 10:00 AM onwards
 
 ---
